@@ -1,0 +1,106 @@
+{
+  "fileName": "invoice_INV-2041.pdf",
+  "fileType": "pdf",
+  "language": "en",
+  "fileKeywords": "invoice, INV-2041, Northwind Robotics, Meridian BioLabs, net 30, robotic arm, calibration service, extended warranty, subtotal, sales tax, total due, ACH, late fee",
+  "fileSummary": "Invoice INV-2041, issued by Northwind Robotics Ltd. to Meridian BioLabs Inc. on March 4, 2025 against purchase order PO-88213, bills three line items: one RX-7 six-axis robotic arm at $9,800.00, two days of on-site calibration service at $1,200.00 per day ($2,400.00), and a 24-month extended warranty at $1,040.00. The subtotal is $13,240.00, sales tax at 8.25% adds $1,092.30, and the total due is $14,332.30, payable on Net 30 terms by April 3, 2025 via ACH or check, with a 1.5% monthly late fee on overdue balances.",
+  "documentPages": [
+    {
+      "pageNumber": 1,
+      "height": 1650,
+      "width": 1275,
+      "pageUrl": ""
+    }
+  ],
+  "chunks": [
+    {
+      "chunk": 0,
+      "contentType": ["header", "paragraph"],
+      "pageNumbers": [1],
+      "sectionSummary": "Invoice header identifying the seller, the buyer, the invoice number and dates, and the payment terms.",
+      "suggestedText": "Northwind Robotics Ltd., 88 Harbor Way, Portsmouth, NH 03801, issued invoice INV-2041 to Meridian BioLabs Inc., 410 Innovation Drive, Austin, TX 78701. Invoice date: March 4, 2025. Due date: April 3, 2025. Payment terms: Net 30. Purchase order reference: PO-88213. Billing contact: accounts@meridianbiolabs.example.",
+      "text": "NORTHWIND ROBOTICS LTD.\n88 Harbor Way, Portsmouth, NH 03801\n\nBILL TO: Meridian BioLabs Inc.\n410 Innovation Drive, Austin, TX 78701\n\nInvoice #: INV-2041    Invoice date: 2025-03-04\nDue date: 2025-04-03   Terms: Net 30    PO: PO-88213",
+      "narrative": [
+        "This is the header of an invoice. Northwind Robotics Ltd., located at 88 Harbor Way in Portsmouth, New Hampshire, billed Meridian BioLabs Inc. of 410 Innovation Drive, Austin, Texas. The invoice is numbered INV-2041, is dated March 4, 2025, is due April 3, 2025 under Net 30 payment terms, and references purchase order PO-88213."
+      ],
+      "keywords": "invoice header, INV-2041, Northwind Robotics, Meridian BioLabs, invoice date, due date, net 30, PO-88213",
+      "boundingBoxes": [
+        {
+          "pageNumber": 1,
+          "topLeftX": 96,
+          "topLeftY": 72,
+          "bottomRightX": 1180,
+          "bottomRightY": 340
+        }
+      ],
+      "multimodalUrl": ""
+    },
+    {
+      "chunk": 1,
+      "contentType": ["table"],
+      "pageNumbers": [1],
+      "sectionSummary": "Line-item table listing each product or service with quantity, unit price, and extended amount.",
+      "suggestedText": "The invoice contains three line items. Item 1: RX-7 six-axis robotic arm with integrated force-torque sensing, quantity 1, unit price $9,800.00, amount $9,800.00. Item 2: On-site calibration service package covering installation, alignment, and certification, quantity 2 days, unit price $1,200.00 per day, amount $2,400.00. Item 3: Extended warranty covering parts and labor for 24 months, quantity 1, unit price $1,040.00, amount $1,040.00.",
+      "text": "ITEM      DESCRIPTION                                   QTY    UNIT PRICE    AMOUNT\nRX-7      Six-axis robotic arm w/ force-torque sensing   1     $9,800.00     $9,800.00\nCAL-OS    On-site calibration service package            2 days $1,200.00    $2,400.00\nWTY-24    Extended warranty, parts and labor, 24 months   1     $1,040.00     $1,040.00",
+      "json": [
+        {
+          "Item": "RX-7",
+          "Description": "Six-axis robotic arm with integrated force-torque sensing",
+          "Quantity": "1",
+          "Unit Price": "$9,800.00",
+          "Amount": "$9,800.00"
+        },
+        {
+          "Item": "CAL-OS",
+          "Description": "On-site calibration service package (installation, alignment, certification)",
+          "Quantity": "2 days",
+          "Unit Price": "$1,200.00",
+          "Amount": "$2,400.00"
+        },
+        {
+          "Item": "WTY-24",
+          "Description": "Extended warranty, parts and labor, 24 months",
+          "Quantity": "1",
+          "Unit Price": "$1,040.00",
+          "Amount": "$1,040.00"
+        }
+      ],
+      "narrative": [
+        "The line-item table lists three charges. The first is one RX-7 six-axis robotic arm with integrated force-torque sensing at $9,800.00. The second is an on-site calibration service package billed for two days at $1,200.00 per day, totaling $2,400.00. The third is a 24-month extended warranty covering parts and labor for $1,040.00."
+      ],
+      "keywords": "line items, RX-7, robotic arm, calibration service, extended warranty, quantity, unit price, amount",
+      "boundingBoxes": [
+        {
+          "pageNumber": 1,
+          "topLeftX": 96,
+          "topLeftY": 420,
+          "bottomRightX": 1180,
+          "bottomRightY": 760
+        }
+      ],
+      "multimodalUrl": ""
+    },
+    {
+      "chunk": 2,
+      "contentType": ["paragraph"],
+      "pageNumbers": [1],
+      "sectionSummary": "Totals block and payment instructions, including subtotal, sales tax, total due, remittance options, and the late-fee policy.",
+      "suggestedText": "Subtotal: $13,240.00. Sales tax (8.25%): $1,092.30. Total due: $14,332.30. Payment options: ACH transfer to First Granite Bank (account ending 9931, reference INV-2041) or check payable to Northwind Robotics Ltd. mailed to 88 Harbor Way, Portsmouth, NH 03801. A late fee of 1.5% per month applies to balances outstanding past the due date. Questions: billing@northwindrobotics.example.",
+      "text": "Subtotal:            $13,240.00\nSales tax (8.25%):    $1,092.30\nTOTAL DUE:           $14,332.30\n\nPay by ACH: First Granite Bank, account ending 9931, reference INV-2041\nor by check payable to Northwind Robotics Ltd., 88 Harbor Way, Portsmouth, NH 03801\nLate payments accrue 1.5% interest per month.",
+      "narrative": [
+        "The totals section shows a subtotal of $13,240.00, sales tax of $1,092.30 calculated at 8.25 percent, and a total amount due of $14,332.30. Payment can be made by ACH transfer to First Granite Bank referencing INV-2041, or by check mailed to Northwind Robotics Ltd. in Portsmouth, New Hampshire. Balances left unpaid past the due date accrue a late fee of 1.5 percent per month."
+      ],
+      "keywords": "subtotal, sales tax, 8.25%, total due, $14,332.30, ACH, First Granite Bank, check, late fee, payment instructions",
+      "boundingBoxes": [
+        {
+          "pageNumber": 1,
+          "topLeftX": 96,
+          "topLeftY": 820,
+          "bottomRightX": 1180,
+          "bottomRightY": 1180
+        }
+      ],
+      "multimodalUrl": ""
+    }
+  ]
+}

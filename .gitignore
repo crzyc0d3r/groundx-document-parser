@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Secrets and local config
+.env
+
+# Data artifacts
+data/
+*.xray.json
+uploads/
+.streamlit/secrets.toml
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
