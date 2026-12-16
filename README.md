@@ -1,4 +1,4 @@
-# GroundX Document Parser
+# Parsing documents with GroundX
 
 Chat with complex documents — dense reports, invoices, scanned forms, slide decks — using [GroundX](https://www.eyelevel.ai/) for parsing and a small local LLM (via [Ollama](https://ollama.com/)) for answering.
 
@@ -20,43 +20,22 @@ An **offline demo** (`python demo.py`) runs the entire ranking-and-answering pat
 
 | File | Responsibility | Connects to |
 |------|----------------|-------------|
-| `config.py` | Environment-driven settings (`GROUNDX_API_KEY`, Ollama host/model, bucket name, top-k, timeouts), loaded from `.env` | Imported by every other module via `load_settings()` |
-| `ingest.py` | GroundX SDK client, bucket create/reuse, document upload, poll ingest status until `complete` | Uses `config`; produces the `document_id` that `xray.py` consumes |
-| `xray.py` | Fetch X-Ray output (SDK `get_xray`, `xrayUrl` download fallback) and parse the JSON into `XRayDocument` / `XRayChunk` dataclasses | Uses `config`, `ingest`; feeds `context.py`; `load_xray_file()` is the offline entry |
-| `context.py` | Standard-library BM25 ranking of chunks for a query, plus assembly of the context block (file summary + top chunks with labels) | Consumes `xray` dataclasses; called by `answer.py` |
-| `answer.py` | Answer generation: Ollama HTTP API (`/api/generate`, model `phi3:mini`) when reachable, extractive quote-the-chunks fallback otherwise | Uses `config`, `context`; called by `app.py`, `cli.py`, `demo.py` |
-| `app.py` | Streamlit chat UI: load the sample, fetch by document id, or upload-and-ingest; chat with sources shown per answer | Orchestrates `ingest` → `xray` → `answer` |
-| `cli.py` | Command line: `ingest <file>` and `ask <question>` (online via `--document-id`, offline via `--xray-file`) | Same pipeline as `app.py`, headless |
-| `demo.py` | Offline demo: parses `sample_xray.json`, ranks chunks, prints answers end-to-end without the API | Uses `xray`, `context`, `answer` only |
-| `sample_xray.json` | Small canned X-Ray response (fictional invoice, 3 chunks: header, line-item table, totals) mirroring the real output schema | Input for `demo.py` and the app's "Load offline sample" |
-| `requirements.txt` | `groundx`, `streamlit`, `python-dotenv`, `requests` | — |
-| `.env.example` | Template for secrets/settings; copy to `.env` | Read by `config.py` |
-| `.gitignore` | Keeps `.env`, caches, venvs, and data artifacts out of git | — |
+| [`config.py`](config.py) | Environment-driven settings (`GROUNDX_API_KEY`, Ollama host/model, bucket name, top-k, timeouts), loaded from `.env` | Imported by every other module via `load_settings()` |
+| [`ingest.py`](ingest.py) | GroundX SDK client, bucket create/reuse, document upload, poll ingest status until `complete` | Uses `config`; produces the `document_id` that `xray.py` consumes |
+| [`xray.py`](xray.py) | Fetch X-Ray output (SDK `get_xray`, `xrayUrl` download fallback) and parse the JSON into `XRayDocument` / `XRayChunk` dataclasses | Uses `config`, `ingest`; feeds `context.py`; `load_xray_file()` is the offline entry |
+| [`context.py`](context.py) | Standard-library BM25 ranking of chunks for a query, plus assembly of the context block (file summary + top chunks with labels) | Consumes `xray` dataclasses; called by `answer.py` |
+| [`answer.py`](answer.py) | Answer generation: Ollama HTTP API (`/api/generate`, model `phi3:mini`) when reachable, extractive quote-the-chunks fallback otherwise | Uses `config`, `context`; called by `app.py`, `cli.py`, `demo.py` |
+| [`app.py`](app.py) | Streamlit chat UI: load the sample, fetch by document id, or upload-and-ingest; chat with sources shown per answer | Orchestrates `ingest` → `xray` → `answer` |
+| [`cli.py`](cli.py) | Command line: `ingest <file>` and `ask <question>` (online via `--document-id`, offline via `--xray-file`) | Same pipeline as `app.py`, headless |
+| [`demo.py`](demo.py) | Offline demo: parses `sample_xray.json`, ranks chunks, prints answers end-to-end without the API | Uses `xray`, `context`, `answer` only |
+| [`sample_xray.json`](sample_xray.json) | Small canned X-Ray response (fictional invoice, 3 chunks: header, line-item table, totals) mirroring the real output schema | Input for `demo.py` and the app's "Load offline sample" |
+| [`requirements.txt`](requirements.txt) | `groundx`, `streamlit`, `python-dotenv`, `requests` | — |
+| [`.env.example`](.env.example) | Template for secrets/settings; copy to `.env` | Read by `config.py` |
+| [`.gitignore`](.gitignore) | Keeps `.env`, caches, venvs, and data artifacts out of git | — |
 
 ## Pipeline
 
-```mermaid
-flowchart TD
-    subgraph CLOUD["GroundX API (cloud or on-prem)"]
-        B["Bucket create / reuse<br/>ingest.py"]
-        P["X-Ray parsing<br/>OCR, tables, figures, summaries"]
-    end
-
-    D["Document<br/>PDF / Word / image"] --> B
-    B --> P
-    P --> X["X-Ray JSON<br/>file summary + chunks:<br/>text, suggested text,<br/>narrative, keywords"]
-
-    S["sample_xray.json<br/>(offline demo path)"] -. "bypasses the API" .-> PR
-
-    X --> PR["Parse into chunk objects<br/>xray.py"]
-    PR --> C["BM25 chunk ranking +<br/>context block<br/>context.py"]
-    Q["User question<br/>app.py / cli.py / demo.py"] --> C
-    C --> L{"Ollama reachable?<br/>localhost:11434"}
-    L -- "yes" --> LLM["Local LLM answer<br/>phi3:mini<br/>answer.py"]
-    L -- "no" --> F["Extractive fallback<br/>quotes top chunks<br/>answer.py"]
-    LLM --> A["Answer + cited chunks"]
-    F --> A
-```
+![Parsing documents with GroundX · Architecture and data flow](docs/architecture.svg)
 
 ## Setup
 
